@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qadam Studio — Zamonaviy Raqamli Studiya</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons / Inline SVGs used for reliability -->
+    <style>
+        /* Qo'shimcha silliq animatsiyalar va effektlar */
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, rgba(168,85,247,0.08) 45%, transparent 70%);
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .portfolio-item {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigatsiya paneli -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/70 dark:border-slate-800/70 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+                        Q
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">
+                        Qadam<span class="text-indigo-600 dark:text-indigo-400">Studio</span>
+                    </span>
+                </a>
+
+                <!-- Desktop menyu -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#xizmatlar" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Xizmatlar</a>
+                    <a href="#portfolio" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Portfolio</a>
+                    <a href="#statistika" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Natijalar</a>
+                    <a href="#boglanish" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Bog‘lanish</a>
+                </nav>
+
+                <!-- O'ng tugmalar -->
+                <div class="flex items-center gap-3">
+                    <!-- Kun/Tun rejimi tugmasi -->
+                    <button id="theme-toggle" aria-label="Rejimni o'zgartirish" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+                        <!-- Quyosh ikonkasi (tun rejimida ko'rinadi) -->
+                        <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <!-- Oy ikonkasi (kun rejimida ko'rinadi) -->
+                        <svg id="moon-icon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+
+                    <a href="#boglanish" class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 transition-all">
+                        Loyiha boshlash
+                    </a>
+
+                    <!-- Mobil menyu tugmasi -->
+                    <button id="mobile-menu-btn" aria-label="Menyu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil menyu ro'yxati -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-2">
+            <a href="#xizmatlar" class="block px-3 py-2.5 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Xizmatlar</a>
+            <a href="#portfolio" class="block px-3 py-2.5 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Portfolio</a>
+            <a href="#statistika" class="block px-3 py-2.5 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Natijalar</a>
+            <a href="#boglanish" class="block px-3 py-2.5 rounded-xl font-medium text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-slate-800">Bog‘lanish</a>
+        </div>
+    </header>
+
+    <!-- Asosiy Hero bo'limi -->
+    <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Fon yorug'liklari -->
+        <div class="hero-glow -top-20 -left-20"></div>
+        <div class="hero-glow bottom-0 right-0" style="background: radial-gradient(circle, rgba(236,72,153,0.12) 0%, rgba(99,102,241,0.08) 50%, transparent 70%);"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/60 dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-medium mb-8">
+                <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                Yangi loyihalar uchun buyurtmalar qabul qilamiz
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] max-w-4xl mx-auto mb-6">
+                G‘oyalaringizni <span class="gradient-text">zamonaviy raqamli</span> mahsulotlarga aylantiramiz
+            </h1>
+
+            <p class="text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Qadam Studio — biznesingizni internetda yangi bosqichga olib chiqadigan veb-saytlar, mobil ilovalar va unutilmas dizaynlar yaratuvchi kreativ jamoa.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-xl shadow-indigo-500/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                    Ishlarimizni ko‘rish
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+                <a href="#boglanish" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 text-slate-800 dark:text-slate-200 font-semibold transition-all hover:-translate-y-0.5">
+                    Bepul maslahat olish
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Xizmatlar bo'limi -->
+    <section id="xizmatlar" class="py-20 sm:py-28 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider">Xizmatlarimiz</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">Biz sizga qanday yordam bera olamiz?</h2>
+                <p class="text-slate-600 dark:text-slate-400">Har bir loyihaga individual yondashamiz va zamonaviy texnologiyalardan foydalanamiz.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Xizmat 1 -->
+                <div class="group p-7 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-indigo-500/10">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Veb-dasturlash</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Tez, xavfsiz va barcha qurilmalarga moslashuvchan korporativ saytlar hamda internet-do‘konlar.</p>
+                </div>
+
+                <!-- Xizmat 2 -->
+                <div class="group p-7 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-purple-500 dark:hover:border-purple-500 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-purple-500/10">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">UI/UX Dizayn</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Foydalanuvchilar uchun qulay, intuitiv va zamonaviy interfeys dizaynlarini yaratamiz.</p>
+                </div>
+
+                <!-- Xizmat 3 -->
+                <div class="group p-7 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-pink-500 dark:hover:border-pink-500 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-pink-500/10">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-100 dark:bg-pink-500/15 text-pink-600 dark:text-pink-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Mobil Ilovalar</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">iOS va Android platformalari uchun yuqori unumdorlikka ega mobil ilovalar ishlab chiqamiz.</p>
+                </div>
+
+                <!-- Xizmat 4 -->
+                <div class="group p-7 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-emerald-500/10">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Brending</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Esda qolarli logotip, korporativ uslub va brendbuk yaratish orqali bozorda ajralib turing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio bo'limi -->
+    <section id="portfolio" class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider">Portfolio</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2">So‘nggi loyihalarimiz</h2>
+                </div>
+
+                <!-- Filtr tugmalari -->
+                <div id="filter-buttons" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-md shadow-indigo-500/20 transition-all">
+                        Barchasi
+                    </button>
+                    <button data-filter="veb" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-all">
+                        Veb-sayt
+                    </button>
+                    <button data-filter="dizayn" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-all">
+                        Dizayn
+                    </button>
+                    <button data-filter="ilova" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-all">
+                        Ilova
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loyihalar setkasi -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Loyiha 1 -->
+                <article data-category="veb" class="portfolio-item group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all">
+                    <div class="relative h-56 overflow-hidden bg-gradient-to-br from-indigo-500 to-purple-600 p-6 flex flex-col justify-between">
+                        <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-medium">Veb-sayt</span>
+                        <div class="text-white">
+                            <div class="text-2xl font-extrabold tracking-tight">Xorazm Travel</div>
+                            <div class="text-indigo-100 text-sm">Turizm va sayohat platformasi</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Sayyohlik portali va onlayn bron</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Xiva va O‘zbekiston bo‘ylab turlarni qulay qidirish va band qilish tizimi.</p>
+                    </div>
+                </article>
+
+                <!-- Loyiha 2 -->
+                <article data-category="ilova" class="portfolio-item group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all">
+                    <div class="relative h-56 overflow-hidden bg-gradient-to-br from-emerald-500 to-teal-600 p-6 flex flex-col justify-between">
+                        <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-medium">Mobil ilova</span>
+                        <div class="text-white">
+                            <div class="text-2xl font-extrabold tracking-tight">TezTaom</div>
+                            <div class="text-emerald-100 text-sm">Yetkazib berish xizmati</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">TezTaom iOS & Android ilovasi</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Shahardagi eng sevimli restoranlardan bir necha soniyada taom buyurtma qilish.</p>
+                    </div>
+                </article>
+
+                <!-- Loyiha 3 -->
+                <article data-category="dizayn" class="portfolio-item group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all">
+                    <div class="relative h-56 overflow-hidden bg-gradient-to-br from-pink-500 to-rose-600 p-6 flex flex-col justify-between">
+                        <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-medium">UI/UX Dizayn</span>
+                        <div class="text-white">
+                            <div class="text-2xl font-extrabold tracking-tight">Nafis Home</div>
+                            <div class="text-pink-100 text-sm">Interyer va mebel brendi</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">Brending va e-commerce dizayni</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Minimalistik uslubda ishlangan logotip, ranglar palitrasi va onlayn katalog.</p>
+                    </div>
+                </article>
+
+                <!-- Loyiha 4 -->
+                <article data-category="veb" class="portfolio-item group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all">
+                    <div class="relative h-56 overflow-hidden bg-gradient-to-br from-amber-500 to-orange-600 p-6 flex flex-col justify-between">
+                        <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-medium">Veb-sayt</span>
+                        <div class="text-white">
+                            <div class="text-2xl font-extrabold tracking-tight">BilimHub</div>
+                            <div class="text-amber-100 text-sm">Onlayn ta’lim platformasi</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">Video darslar va LMS tizimi</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">O‘quv markazlari uchun testlar, uy vazifalari va sertifikat berish platformasi.</p>
+                    </div>
+                </article>
+
+                <!-- Loyiha 5 -->
+                <article data-category="dizayn" class="portfolio-item group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all">
+                    <div class="relative h-56 overflow-hidden bg-gradient-to-br from-cyan-500 to-blue-600 p-6 flex flex-col justify-between">
+                        <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-medium">UI/UX Dizayn</span>
+                        <div class="text-white">
+                            <div class="text-2xl font-extrabold tracking-tight">PayWay</div>
+                            <div class="text-cyan-100 text-sm">Fintech boshqaruv paneli</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">Moliyaviy tahlil dashboard dizayni</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">To‘lovlar va hisobotlarni real vaqtda kuzatish uchun zamonaviy interfeys.</p>
+                    </div>
+                </article>
+
+                <!-- Loyiha 6 -->
+                <article data-category="ilova" class="portfolio-item group rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all">
+                    <div class="relative h-56 overflow-hidden bg-gradient-to-br from-violet-600 to-indigo-700 p-6 flex flex-col justify-between">
+                        <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-medium">Mobil ilova</span>
+                        <div class="text-white">
+                            <div class="text-2xl font-extrabold tracking-tight">Sog‘lom Qadam</div>
+                            <div class="text-violet-100 text-sm">Fitnes va salomatlik</div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">Kundalik faollik trekeri</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Qadamlar, suv ichish rejimi va mashg‘ulotlarni nazorat qiluvchi qulay ilova.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistika bo'limi -->
+    <section id="statistika" class="py-16 sm:py-20 bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl sm:text-5xl font-extrabold mb-2 counter" data-target="120">0</div>
+                    <div class="text-indigo-100 text-sm sm:text-base font-medium">Yakunlangan loyihalar</div>
+                </div>
+                <div>
+                    <div class="text-4xl sm:text-5xl font-extrabold mb-2 counter" data-target="85">0</div>
+                    <div class="text-indigo-100 text-sm sm:text-base font-medium">Mamnun mijozlar</div>
+                </div>
+                <div>
+                    <div class="text-4xl sm:text-5xl font-extrabold mb-2 counter" data-target="5">0</div>
+                    <div class="text-indigo-100 text-sm sm:text-base font-medium">Yillik tajriba</div>
+                </div>
+                <div>
+                    <div class="text-4xl sm:text-5xl font-extrabold mb-2 counter" data-target="14">0</div>
+                    <div class="text-indigo-100 text-sm sm:text-base font-medium">Mutaxassislar jamoasi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bog'lanish bo'limi -->
+    <section id="boglanish" class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 sm:p-12 shadow-xl shadow-slate-200/40 dark:shadow-none">
+                <div class="text-center mb-10">
+                    <span class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider">Bog‘lanish</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-3">Loyihangizni muhokama qilaylik</h2>
+                    <p class="text-slate-600 dark:text-slate-400">Ma’lumotlaringizni qoldiring, biz tez orada siz bilan bog‘lanamiz.</p>
+                </div>
+
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium mb-2">Ismingiz</label>
+                            <input type="text" id="name" required placeholder="Masalan: Jasurbek" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium mb-2">Telefon yoki Telegram</label>
+                            <input type="text" id="phone" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="service" class="block text-sm font-medium mb-2">Qaysi xizmat kerak?</label>
+                        <select id="service" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                            <option value="veb">Veb-dasturlash</option>
+                            <option value="dizayn">UI/UX Dizayn</option>
+                            <option value="ilova">Mobil ilova</option>
+                            <option value="brending">Brending va logotip</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium mb-2">Loyiha haqida qisqacha</label>
+                        <textarea id="message" rows="4" required placeholder="G‘oyangiz yoki talablaringizni yozing..." class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5">
+                        Xabar yuborish
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-10 bg-white dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2 font-semibold text-slate-800 dark:text-slate-200">
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white text-xs font-bold">Q</div>
+                Qadam Studio
+            </div>
+            <p>© 2026 Qadam Studio. Barcha huquqlar himoyalangan.</p>
+            <div class="flex items-center gap-5">
+                <a href="#" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Telegram</a>
+                <a href="#" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Muvaffaqiyatli yuborildi modali -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-5">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">Rahmat!</h3>
+            <p id="modal-text" class="text-slate-600 dark:text-slate-400 text-sm mb-6">
+                Xabaringiz muvaffaqiyatli yuborildi. Tez orada siz bilan bog‘lanamiz.
+            </p>
+            <button id="close-modal" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition-all">
+                Tushunarli
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Tungi/Kunduzgi rejimni boshqarish
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+
+        // Tizim yoki saqlangan rejimni tekshirish
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+        } else {
+            htmlEl.classList.remove('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // 2. Mobil menyu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Mobil menyudan havola bosilganda yopish
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 3. Portfolio filtrlash
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Aktiv tugma ko'rinishini yangilash
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-500/20');
+                    b.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800');
+                });
+                btn.classList.add('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-500/20');
+                btn.classList.remove('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800');
+
+                const filter = btn.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    const category = item.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 250);
+                    }
+                });
+            });
+        });
+
+        // 4. Statistika hisoblagichi (Intersection Observer bilan)
+        const counters = document.querySelectorAll('.counter');
+        let counterStarted = false;
+
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 1500;
+                const stepTime = 20;
+                const steps = duration / stepTime;
+                const increment = target / steps;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target + '+';
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, stepTime);
+            });
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counterStarted) {
+                    counterStarted = true;
+                    startCounters();
+                }
+            });
+        }, { threshold: 0.4 });
+
+        const statsSection = document.getElementById('statistika');
+        if (statsSection) observer.observe(statsSection);
+
+        // 5. Bog'lanish formasi va Modal oyna
+        const contactForm = document.getElementById('contact-form');
+        const successModal = document.getElementById('success-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const modalText = document.getElementById('modal-text');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const userName = document.getElementById('name').value.trim();
+            modalText.textContent = `${userName}, xabaringiz muvaffaqiyatli yuborildi. Mutaxassislarimiz tez orada siz bilan bog‘lanishadi!`;
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+            contactForm.reset();
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        });
+
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.classList.add('hidden');
+                successModal.classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+</html>
